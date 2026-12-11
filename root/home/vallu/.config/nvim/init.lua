@@ -242,7 +242,7 @@ vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Come back to Neovim 
 -- ===== NEOVIDE SPECIFICS
 -- =======================
 if vim.g.neovide then
-    vim.o.guifont = "Iosevka Nerd Font:h18"
+    vim.o.guifont = "Iosevka Nerd Font:h15"
     vim.opt.linespace = 3
     vim.g.neovide_text_gamma = 1.0
     vim.g.neovide_text_contrast = 0.5

@@ -11,6 +11,9 @@ local sys_mon    = "gnome-system-monitor"
 
 local zoom_script = "/home/vallu/.config/hypr/scripts/zoom.sh"
 
+hl.bind("SUPER + M", hl.dsp.layout("colresize +conf"))
+hl.bind("SUPER + comma", hl.dsp.layout("colresize -conf"))
+
 -- LOGOFF WITH HYPRSHUTDOWN (PROGRAMS ARE "ASKED NICELY" TO KILL THEMSELVES)
 hl.bind("CTRL + ALT + delete", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown"))
 -- LOGOFF GO NUCLEAR OPTION
@@ -28,9 +31,9 @@ hl.bind("SUPER + Q", hl.dsp.exec_cmd(terminal))
 hl.bind("SUPER + R", hl.dsp.exec_cmd(menu_drun))
 hl.bind("SUPER + T", hl.dsp.exec_cmd(menu_run))
 hl.bind("SUPER + X", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
-hl.bind("SUPER + F12",         hl.dsp.exec_cmd("loginctl lock-session"))
+hl.bind("SUPER + F12",           hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind("SUPER + SHIFT + F",     hl.dsp.window.float({ action = "toggle" }))
-hl.bind("SUPER + period",        hl.dsp.exec_cmd("skwd-wall-v2"))
+--hl.bind("SUPER + period",        hl.dsp.exec_cmd("skwd-wall-v2"))
 -- why the hell is it called "grave"?
 -- hl.bind("SUPER + grave",      hl.dsp.exec_cmd("skwd-wall-v2"))
 hl.bind("SUPER + SHIFT + C",     hl.dsp.window.kill())
@@ -164,3 +167,16 @@ hl.bind("ALT + tab",         hl.dsp.exec_cmd(ipc .. "window-switcher"))
 --hl.bind("ALT + SHIFT + tab", hl.dsp.exec_cmd("snappy-switcher prev --mod alt"))
 -- workspace-filtered
 --hl.bind("SUPER + tab",       hl.dsp.exec_cmd("snappy-switcher next --workspace --mod super"))
+
+-- DMS KEYBINDS
+--local dms_ipc = "dms ipc call "
+--hl.bind("SUPER + R",         hl.dsp.exec_cmd(dms_ipc .. "spotlight toggle"))
+--hl.bind("SUPER + V",         hl.dsp.exec_cmd(dms_ipc .. "clipboard toggle"))
+--hl.bind("SUPER + N",         hl.dsp.exec_cmd(dms_ipc .. "notifications toggle"))
+--hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(dms_ipc .. "control-center toggle"))
+--hl.bind("SUPER + SHIFT + N", hl.dsp.exec_cmd(dms_ipc .. "notepad toggle"))
+--hl.bind("SUPER + ALT + I",   hl.dsp.exec_cmd(dms_ipc .. "inhibit toggle"))
+--hl.bind("SUPER + tab",       hl.dsp.exec_cmd(dms_ipc .. "hypr toggleOverview"))
+--hl.bind("SUPER + slash",     hl.dsp.exec_cmd(dms_ipc .. "dash toggle wallpaper"))
+--hl.bind("SUPER + period",    hl.dsp.exec_cmd(dms_ipc .. "settings focusOrToggle"))
+--hl.bind("SUPER + space",     hl.dsp.exec_cmd(dms_ipc .. "spotlight-bar toggle"))

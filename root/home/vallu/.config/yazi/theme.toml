@@ -1,7 +1,74 @@
-[flavor]
-# dark = "flexoki-dark"
-dark = "nord"
+[manager]
+cwd = { fg = "#007BFF" }
 
-[indicator]
-# parent = { reversed = true }
-preview = { italic = true }
+hovered = { fg = "#FFFFFF", bg = "#2D2D2D", bold = true }
+preview_hovered = { underline = true }
+
+find_keyword = { fg = "#007BFF", bold = true }
+find_position = { fg = "#AAAAAA", bg = "reset" }
+
+marker_copied = { fg = "#00FF00", bg = "#00FF00" }
+marker_cut = { fg = "#FF0000", bg = "#FF0000" }
+marker_selected = { fg = "#007BFF", bg = "#007BFF" }
+
+tab_active = { fg = "#FFFFFF", bg = "#007BFF", bold = true }
+tab_inactive = { fg = "#AAAAAA", bg = "#1A1A1A" }
+
+border_symbol = "│"
+border_style = { fg = "#2D2D2D" }
+
+[mode]
+normal_main = { fg = "#000000", bg = "#007BFF", bold = true }
+normal_alt = { fg = "#007BFF", bg = "#1A1A1A" }
+
+select_main = { fg = "#000000", bg = "#00FF00", bold = true }
+select_alt = { fg = "#00FF00", bg = "#1A1A1A" }
+
+unset_main = { fg = "#000000", bg = "#FF0000", bold = true }
+unset_alt = { fg = "#FF0000", bg = "#1A1A1A" }
+
+[status]
+separator_open = ""
+separator_close = ""
+separator_style = { fg = "#2D2D2D", bg = "#2D2D2D" }
+
+mode_normal = { fg = "#000000", bg = "#007BFF", bold = true }
+mode_select = { fg = "#000000", bg = "#00FF00", bold = true }
+mode_unset = { fg = "#000000", bg = "#FF0000", bold = true }
+
+permissions_t = { fg = "#007BFF" }
+permissions_r = { fg = "#f9e2af" }
+permissions_w = { fg = "#FF0000" }
+permissions_x = { fg = "#00FF00" }
+permissions_s = { fg = "#AAAAAA" }
+
+[input]
+border = { fg = "#007BFF" }
+title = {}
+value = {}
+selected = { reversed = true }
+
+[select]
+border = { fg = "#007BFF" }
+active = { fg = "#007BFF", bold = true }
+inactive = {}
+
+[tasks]
+border = { fg = "#007BFF" }
+title = {}
+hovered = { fg = "#007BFF", underline = true }
+
+[which]
+mask = { bg = "#1A1A1A" }
+cand = { fg = "#007BFF" }
+rest = { fg = "#AAAAAA" }
+desc = { fg = "#FFFFFF" }
+separator = "  "
+separator_style = { fg = "#2D2D2D" }
+
+[help]
+on = { fg = "#007BFF" }
+exec = { fg = "#00FF00" }
+desc = { fg = "#FFFFFF" }
+hovered = { bg = "#2D2D2D", bold = true }
+footer = { fg = "#AAAAAA", bg = "#1A1A1A" }

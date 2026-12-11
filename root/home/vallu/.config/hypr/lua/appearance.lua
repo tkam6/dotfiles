@@ -15,7 +15,7 @@ hl.config({
         resize_on_border = false,
         -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before turning on
         allow_tearing = false,
-        layout = "master",
+        layout = "scrolling",
     },
 
     decoration = {

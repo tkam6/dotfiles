@@ -107,9 +107,9 @@ if hl.plugin.dynamic_cursors ~= nil then
                 mode = "tilt",
                 shake = {
                     enabled = true,
-                    threshold = 3.0,
-                    limit = 6.0,
-                    timeout = 150,
+                    threshold = 4.0,
+                    limit = 4.0,
+                    timeout = 0,
                     effects = true,
                 },
             },

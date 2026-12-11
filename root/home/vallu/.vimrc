@@ -1,3 +1,5 @@
+source ~/.vim/custom/keymaps.vim
+
 " =============
 " ===== OPTIONS
 " =============
@@ -38,6 +40,17 @@ set background=dark
 
 
 " === COLOURS ===
+" ANSI
+let A_RESET   = "\e[0m"
+let A_BLACK   = "\e[30m"
+let A_RED     = "\e[31m"
+let A_GREEN   = "\e[32m"
+let A_YELLOW  = "\e[33m"
+let A_BLUE    = "\e[34m"
+let A_MAGENTA = "\e[35m"
+let A_CYAN    = "\e[36m"
+let A_WHITE   = "\e[37m"
+
 " old colours
 "highlight Normal cterm=NONE gui=NONE
 "highlight CursorLine cterm=NONE gui=NONE
@@ -85,6 +98,8 @@ highlight PreProc      guifg=#d19a66
 highlight Type         guifg=#e5c07b               gui=NONE      cterm=NONE
 highlight Special      guifg=#56b6c2
 highlight Error        guifg=#ffffff guibg=#CC5050
+highlight WarningText  guifg=#ac8020
+highlight ErrorText    guifg=#ff2020
 
 
 " =============
@@ -106,6 +121,8 @@ map      <F6>    :set list!<CR>
 map      <Space> $
 map      <BS>    ^
 noremap  <F6>    :set list!<CR>
+nnoremap co      :call Copy_Filepath(0)<CR>
+nnoremap cp      :call Copy_Filepath(1)<CR>
 inoremap <F1>    <Esc>:tabp<CR>i
 inoremap <F2>    <Esc>:tabn<CR>i
 " these need some fine-tuning

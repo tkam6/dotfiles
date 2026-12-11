@@ -3,15 +3,13 @@
 ---------------
 --- LAYOUTS ---
 ---------------
--- dwindle layout
 hl.config({
+    -- DWINDLE LAYOUT
     dwindle = {
         preserve_split = true, -- You probably want this
     },
-})
 
--- master layout
-hl.config({
+    -- MASTER LAYOUT
     master = {
         new_status = "master",
         orientation = "right",
@@ -19,12 +17,12 @@ hl.config({
         new_on_active = "none",
         focus_master_on_close = true,
     },
-})
 
--- scrolling layout
-hl.config({
+    -- SCROLLING LAYOUT
     scrolling = {
-        -- fullscreen_on_one_column = true,
+        fullscreen_on_one_column = false,
+        column_width = 0.6,
+        follow_min_visible = 0.0,
         direction = "right",
     },
 })

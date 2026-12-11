@@ -1,4 +1,3 @@
--- loadfile(os.getenv("HOME") .. "/.local/share/ambxst/hyprland.lua")()
 -- source files from lua/
 require("lua.animations")
 require("lua.appearance")
@@ -16,6 +15,3 @@ require("lua.quirks")
 require("lua.render")
 require("lua.rules")
 require("lua.vars")
-
--- For Noctalia Color templates
-require("noctalia").apply_theme()

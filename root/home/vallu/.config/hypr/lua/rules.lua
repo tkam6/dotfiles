@@ -27,66 +27,9 @@ hl.window_rule({
 })
 
 -------------------------------------------------------------------------------
----- auto-hide Noctalia top bar on fullscreen, otherwise make it stay
+--- autohide bar in fullscreen, and keep bar visible when a panel or something
+--- of that sort is open
 -------------------------------------------------------------------------------
--- revised edition to fix alt+tab-ing into other windows when in fullscreen
--- local function is_fullscreen(w)
---     return w ~= nil and not w.floating and (w.fullscreen == 2 or w.fullscreen == 3)
--- end
--- 
--- local function workspace_has_fullscreen(ws)
---     if ws == nil then return false end
---     for _, w in ipairs(hl.get_workspace_windows(ws)) do
---         if is_fullscreen(w) then return true end
---     end
---     return false
--- end
--- 
--- local CMDS = {
---     hidden = "noctalia msg bar-auto-hide-set true; noctalia msg bar-hide; noctalia msg bar-layer-set overlay",
---     pinned = "noctalia msg bar-auto-hide-set false; noctalia msg bar-show; noctalia msg bar-layer-set overlay",
---     normal = "noctalia msg bar-auto-hide-set false; noctalia msg bar-show; noctalia msg bar-layer-set top",
--- }
--- 
--- local last_state = nil
--- local generation = 0
--- 
--- local function apply_bar()
---     local win = hl.get_active_window()
---     local ws = win and win.workspace
--- 
---     local state
---     if is_fullscreen(win) then
---         state = "hidden"
---     elseif workspace_has_fullscreen(ws) then
---         state = "pinned"
---     else
---         state = "normal"
---     end
--- 
---     if state == last_state then return end
---     last_state = state
--- 
---     -- one process, commands strictly in order
---     hl.dispatch(hl.dsp.exec_cmd("sh -c '" .. CMDS[state] .. "'"))
--- end
--- 
--- local function schedule_update()
---     generation = generation + 1
---     local my_gen = generation
---     -- debounce: wait for the burst of events (unfullscreen / focus / fullscreen) to settle
---     hl.timer(function()
---         if my_gen == generation then apply_bar() end
---     end, { timeout = 50, type = "oneshot" })
--- end
--- 
--- hl.on("window.active", schedule_update)
--- hl.on("window.fullscreen", schedule_update)
-
-----------------
---- revised edition of above, to keep bar visible when a panel or something of
---- that sort is open
-----------------
 local function is_fullscreen(w)
     return w ~= nil and not w.floating and (w.fullscreen == 2 or w.fullscreen == 3)
 end
@@ -227,6 +170,12 @@ hl.window_rule({
     size = { "(monitor_w * 0.50)", "(monitor_h * 0.53)" },
 })
 
+hl.window_rule({
+    name = "scrolling_firefox_starting_width",
+    match = { class = "firefox" },
+    scrolling_width = 1.0,
+})
+
 -----------------------
 --- WORKSPACE RULES ---
 -----------------------
@@ -236,6 +185,15 @@ hl.workspace_rule({
     gaps_out = 0,
     on_created_empty = "alacritty --option font.size=18 --class AlacrittyDropdown",
 })
+
+-----
+--- DUX SHELL WINDOW RULES
+hl.window_rule({
+    name = "float_dms_settings_window",
+    match = { class = "dev.duxlabs.shell", title = "Settings" },
+    float = true,
+})
+
 
 -------------------
 --- LAYER RULES ---
